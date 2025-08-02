@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sobre Mí - Mi Portfolio{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-4 text-center mb-4">
+        <img src="{% static 'images/avatar.png' %}" 
+             alt="Mi Foto de Perfil" 
+             class="profile-image mb-3">
+        <h2 class="text-primary">Juan Esteban</h2>
+        <p class="text-muted">Desarrollador Backend Junior</p>
+        <div class="d-flex justify-content-center gap-3 mt-3">
+            <a href="#" class="btn btn-outline-primary btn-sm">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/Pozolitoxd" class="btn btn-outline-primary btn-sm">
+                <i class="fab fa-github"></i>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title text-primary mb-4">
+                    <i class="fas fa-user me-2"></i>Sobre Mí
+                </h3>
+                <p class="lead">
+                    Soy un desarrollador backend junior de 18 años, apasionado por la tecnología 
+                    y el desarrollo de software. Actualmente estoy finalizando mi formación 
+                    técnica en el SENA de Medellín, Colombia.
+                </p>
+                <p>
+                    Mi enfoque principal está en el desarrollo backend, donde me siento más 
+                    cómodo y donde veo mi mayor potencial de crecimiento. Aunque soy junior, 
+                    tengo una sólida base en JavaScript, Python, HTML y CSS, y estoy 
+                    constantemente aprendiendo nuevas tecnologías.
+                </p>
+                <p>
+                    Actualmente estoy desarrollando una aplicación de calzado online, 
+                    lo que me está permitiendo aplicar mis conocimientos en un proyecto 
+                    real y aprender nuevas habilidades en el proceso. Mi objetivo es 
+                    convertirme en un desarrollador backend competente y contribuir 
+                    a proyectos innovadores.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h3 class="text-primary mb-4">
+            <i class="fas fa-graduation-cap me-2"></i>Educación
+        </h3>
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <h5>Tecnología en Desarrollo de Software</h5>
+                        <p class="text-muted">SENA - Servicio Nacional de Aprendizaje</p>
+                        <small class="text-muted">2022 - 2024</small>
+                        <p class="mt-2">
+                            Formación técnica enfocada en el desarrollo de software, 
+                            programación y tecnologías web modernas.
+                        </p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h5>Certificaciones Adicionales</h5>
+                        <p class="text-muted">En proceso de obtención</p>
+                        <small class="text-muted">2024</small>
+                        <p class="mt-2">
+                            Planeando obtener certificaciones en tecnologías backend 
+                            para fortalecer mi perfil profesional.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h3 class="text-primary mb-4">
+            <i class="fas fa-briefcase me-2"></i>Experiencia Laboral
+        </h3>
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <h5>Desarrollador Backend Junior</h5>
+                        <p class="text-muted">Proyecto Personal</p>
+                        <small class="text-muted">2024 - Presente</small>
+                        <p class="mt-2">
+                            Desarrollo de una aplicación de calzado online utilizando 
+                            tecnologías backend modernas. Este proyecto me permite 
+                            aplicar mis conocimientos y aprender nuevas habilidades.
+                        </p>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <h5>Próximos Objetivos</h5>
+                        <p class="text-muted">Buscando oportunidades</p>
+                        <small class="text-muted">2024 - 2025</small>
+                        <p class="mt-2">
+                            Buscando mi primera experiencia laboral formal como 
+                            desarrollador backend para continuar mi crecimiento 
+                            profesional y aplicar mis conocimientos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h3 class="text-primary mb-4">
+            <i class="fas fa-code me-2"></i>Habilidades Técnicas
+        </h3>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Lenguajes de Programación</h5>
+                        <div class="mb-2">
+                            <span class="tech-badge">JavaScript</span>
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">HTML</span>
+                            <span class="tech-badge">CSS</span>
+                        </div>
+                        <small class="text-muted">Nivel: Junior - En constante aprendizaje</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Frameworks y Librerías</h5>
+                        <div class="mb-2">
+                            <span class="tech-badge">Express.js</span>
+                            <span class="tech-badge">Django</span>
+                            <span class="tech-badge">Node.js</span>
+                            <span class="tech-badge">Bootstrap</span>
+                        </div>
+                        <small class="text-muted">Nivel: Junior - En desarrollo</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Base de Datos</h5>
+                        <div class="mb-2">
+                            <span class="tech-badge">MongoDB</span>
+                            <span class="tech-badge">MySQL</span>
+                            <span class="tech-badge">SQLite</span>
+                        </div>
+                        <small class="text-muted">Conocimientos básicos en desarrollo</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Herramientas de Desarrollo</h5>
+                        <div class="mb-2">
+                            <span class="tech-badge">Visual Studio Code</span>
+                            <span class="tech-badge">Git</span>
+                            <span class="tech-badge">GitHub</span>
+                            <span class="tech-badge">Postman</span>
+                        </div>
+                        <small class="text-muted">Herramientas principales de trabajo</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h3 class="text-primary mb-4">
+            <i class="fas fa-target me-2"></i>Objetivos Profesionales
+        </h3>
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-primary">Corto Plazo (2024-2025)</h6>
+                        <ul class="text-muted">
+                            <li>Graduarme del SENA con excelentes calificaciones</li>
+                            <li>Completar mi aplicación de calzado online</li>
+                            <li>Obtener mi primera experiencia laboral formal</li>
+                            <li>Mejorar mis habilidades en Django y Express.js</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-primary">Mediano Plazo (2025-2027)</h6>
+                        <ul class="text-muted">
+                            <li>Convertirme en un desarrollador backend competente</li>
+                            <li>Especializarme en APIs</li>
+                            <li>Contribuir a proyectos open source</li>
+                            <li>Obtener certificaciones técnicas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

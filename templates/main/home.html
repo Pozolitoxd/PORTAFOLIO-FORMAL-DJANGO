@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mi Portfolio - Inicio{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="row align-items-center">
+        <div class="col-md-6 text-center">
+            <img src="{% static 'images/avatar.png' %}" alt="Mi Foto de Perfil" class="profile-image mb-4">
+            <h1 class="hero-title">Hola, soy <span style="color: var(--primary-color);">Esteban</span></h1>
+            <p class="hero-subtitle">Desarrollador de aplicaciones web.</p>
+            <div class="mt-4">
+                <a href="{% url 'proyectos_list' %}" class="btn btn-primary me-3">
+                    <i class="fas fa-eye me-2"></i>Ver Proyectos
+                </a>
+                <a href="{% url 'contactame' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-envelope me-2"></i>Contáctame
+                </a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="skills-section">
+                <h3 class="text-center mb-4">Tecnologías</h3>
+                <div class="row">
+                    <div class="col-4">
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <div>Python</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-js-square"></i>
+                            </div>
+                            <div>JavaScript</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-html5"></i>
+                            </div>
+                            <div>HTML5</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-css3-alt"></i>
+                            </div>
+                            <div>CSS3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="projects-preview">
+    <h3 class="text-center mb-4">Proyectos Destacados</h3>
+    <div class="row">
+        <div class="col-md-4">
+        </div>
+        
+</div>
+{% endblock %} 

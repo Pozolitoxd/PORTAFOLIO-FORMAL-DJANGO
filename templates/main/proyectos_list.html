@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Proyectos - Mi Portfolio{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary mb-0">
+        <i class="fas fa-project-diagram me-2"></i>Mis Proyectos
+    </h2>
+    <a href="{% url 'proyecto_create' %}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Nuevo Proyecto
+    </a>
+</div>
+
+{% if proyectos %}
+    <div class="row">
+        {% for proyecto in proyectos %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card project-card h-100">
+                {% load static %}
+                <img src="{% static 'images/project_icon.png' %}" 
+                     class="project-image" 
+                     alt="{{ proyecto.titulo }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ proyecto.titulo }}</h5>
+                    <p class="card-text">{{ proyecto.descripcion|truncatewords:20 }}</p>
+                    
+                    {% if proyecto.tecnologias %}
+                        <div class="mb-3">
+                            {% for tecnologia in proyecto.tecnologias.split|slice:":3" %}
+                                <span class="tech-badge">{{ tecnologia }}</span>
+                            {% endfor %}
+                            {% if proyecto.tecnologias.split|length > 3 %}
+                                <span class="tech-badge">+{{ proyecto.tecnologias.split|length|add:"-3" }} más</span>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group" role="group">
+                            {% if proyecto.url_proyecto %}
+                                <a href="{{ proyecto.url_proyecto }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-external-link-alt me-1"></i>Ver
+                                </a>
+                            {% endif %}
+                            {% if proyecto.url_github %}
+                                <a href="{{ proyecto.url_github }}" target="_blank" class="btn btn-sm btn-outline-dark">
+                                    <i class="fab fa-github me-1"></i>GitHub
+                                </a>
+                            {% endif %}
+                        </div>
+                        <div class="btn-group" role="group">
+                            <a href="{% url 'proyecto_edit' proyecto.pk %}" class="btn btn-sm btn-outline-warning">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'proyecto_delete' proyecto.pk %}" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-muted">
+                    <small>Creado: {{ proyecto.fecha_creacion|date:"d/m/Y" }}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-folder-open text-muted fa-5x mb-4"></i>
+        <h3 class="text-muted">No hay proyectos aún</h3>
+        <p class="text-muted mb-4">Comienza creando tu primer proyecto para mostrar tu trabajo.</p>
+        <a href="{% url 'proyecto_create' %}" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus me-2"></i>Crear Primer Proyecto
+        </a>
+    </div>
+{% endif %}
+
+{% if proyectos %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">
+                        <i class="fas fa-chart-bar me-2"></i>Estadísticas
+                    </h5>
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <h4 class="text-primary">{{ proyectos.count }}</h4>
+                            <small class="text-muted">Total de Proyectos</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-success">{{ proyectos.count }}</h4>
+                            <small class="text-muted">Proyectos Activos</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-info">{{ proyectos.count }}</h4>
+                            <small class="text-muted">Con GitHub</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-warning">{{ proyectos.count }}</h4>
+                            <small class="text-muted">Con Demo</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %} 

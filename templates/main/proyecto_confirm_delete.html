@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Proyecto - Mi Portfolio{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <i class="fas fa-exclamation-triangle text-warning fa-4x mb-3"></i>
+                    <h3 class="text-danger">¿Estás seguro?</h3>
+                    <p class="text-muted">Esta acción no se puede deshacer.</p>
+                </div>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ proyecto.titulo }}</h5>
+                        <p class="card-text">{{ proyecto.descripcion|truncatewords:30 }}</p>
+                        {% if proyecto.tecnologias %}
+                            <div class="mb-2">
+                                {% for tecnologia in proyecto.tecnologias.split|slice:":5" %}
+                                    <span class="tech-badge">{{ tecnologia }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <small class="text-muted">Creado: {{ proyecto.fecha_creacion|date:"d/m/Y H:i" }}</small>
+                    </div>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'proyectos_list' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-2"></i>Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash me-2"></i>Eliminar Proyecto
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-body">
+                <h6 class="card-title text-primary">
+                    <i class="fas fa-info-circle me-2"></i>Información
+                </h6>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        El proyecto será eliminado permanentemente
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        La imagen asociada también será eliminada
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        No se puede recuperar después de la eliminación
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
